@@ -1,8 +1,320 @@
-/*
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.project-cards-container {
+    container-type: size;
+}
 
-If your plugin does not need CSS, delete this file.
+@container (width > 532px) {
+    .chapter-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 8px minmax(250px, 1fr));
+    }
 
-*/
+    .chapter-cards .chapter-card {
+        margin: 8px 4px;
+    }
+
+    .dropzone.dropzone-cards {
+    height: unset;
+    width: 8px;
+    margin: 8px 0px
+}
+}
+
+
+
+.chapter-card {
+    padding: 4px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    margin: 4px 4px;
+}
+
+
+
+
+.chapter-el {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+}
+
+
+
+.project-list-number {
+    opacity: 0.5;
+    margin-right: 6px;
+}
+
+.project-cards-number {
+    opacity: 0.5;
+   
+    margin-right: 2px;
+
+    font-size: 0.8em;
+    padding-top: 0.25em;
+}
+
+.project-cards-title {
+    display: flex;
+}
+
+.project-cards-name {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.project-list-metadata {
+    display: flex;
+    font-size: 0.8em;
+    margin-top: 4px;
+    opacity: 0.6;
+
+}
+
+
+.project-cards-metadata {
+    display: flex;
+    font-size: 0.8em;
+    margin-top: 4px;
+    opacity: 0.8;
+    margin-top: auto;
+}
+
+.is-dragged {
+
+
+    background-color: var(--text-selection) !important;
+    
+}
+
+.dropzone {
+    height: 6px;
+}
+
+
+
+
+
+.is-mobile .dropzone.dropzone-cards {
+        height: 8px;
+        width: unset;
+    }
+
+.dropzone.dragged-over {
+   background-color: var(--text-accent);
+}
+
+
+
+
+.just-dropped {
+    background-color: var(--text-selection) !important;
+}
+
+
+
+.is-mobile .project-list-number {
+  display: none;
+}
+
+.chapter-el.is-active:not(.just-dropped, .is-dragged) {
+    background-color: var(--nav-item-background-active);
+}
+
+.chapter-el:not(.just-dropped, .is-dragged):hover {
+    background-color: var(--nav-item-background-hover);
+}
+
+
+.chapter-card.is-active {
+    box-shadow: 0 0 5px 0px rgba(0, 0, 0, 0.5);
+}
+
+
+.project-list-status-container,
+.project-cards-status-container  {
+    margin-left: auto;
+}
+
+
+
+
+
+.bare-button {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0;
+    background-color: transparent !important;
+    margin: 0 6px;
+    height: unset;
+    vertical-align: middle;
+}
+
+
+
+.workspace-leaf-content[data-type="date-stat-table-view"] .view-content {
+    margin-bottom: 34px !important;
+}
+
+
+
+
+
+
+
+.project-list-container h5,
+.project-cards-container h5 {
+    margin-bottom: 4px !important;
+    margin-top: 0 !important;
+    display: flex;
+}
+
+.project-cards-name {
+    font-weight: 600;
+}
+
+.description-text {
+    margin: 8px 0;
+    font-size: 0.9em;
+}
+
+
+.project-list-folder {
+    display: flex;
+    opacity: 0.6;
+    font-size: 0.9em;
+    margin-bottom: 8px !important;
+}
+
+
+.prompt-setting .setting-item-name {
+    margin: 8px 0;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.select-button {
+    margin-left: auto;
+}
+
+.prompt-setting,
+.position-setting {
+  display: grid;
+}
+
+.prompt-setting .setting-item-control,
+.position-setting .setting-item-control {
+    display: grid;
+    justify-content: stretch;
+}
+
+.prompt-setting button {
+  width: fit-content;
+  justify-self: end;
+}
+
+
+
+.writing-stats-table {
+    border-collapse: collapse;
+}
+
+
+.writing-stats-table th, 
+.writing-stats-table td {
+    border: var(--table-border-width) solid var(--table-border-color);
+    padding: 4px 12px;
+}
+
+.writing-stats-table .td-number {
+    text-align: right;
+}
+
+
+
+
+
+
+
+progress.writing-progress {
+    appearance: none;
+    height: 8px;
+    width: 120px;
+    vertical-align: middle;
+}
+
+progress.writing-progress::-webkit-progress-bar {
+  background-color: var(--background-secondary);
+  box-shadow: inset 0px 0px 0px 1px var(--background-modifier-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+progress.writing-progress::-webkit-progress-value {
+  background-color: var(--color-accent-1);
+}
+
+
+.achieve-el {
+    margin-left: 10px;
+}
+
+
+.image-suggestion-item.svg-icon  {
+  display: inline-block;
+}
+
+.image-suggestion-item.svg-icon:empty:after {
+    content: "";
+    height: var(--icon-size);
+    width: var(--icon-size);
+    display: inline-block;
+}
+
+
+
+button.card-open-file-button {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 4px 4px 8px 8px;
+    --icon-size: var(--icon-s);
+    opacity: 0.8;
+    height: unset;
+    align-self: flex-start;
+    transform: translate(8px, -4px);
+    color: var(--text-faint);
+    cursor: pointer;
+}
+
+button.card-open-file-button:hover {
+    filter: brightness(0.6);
+}
+
+.description-text {
+    min-height: 1.5em;
+    
+}
+
+.project-cards-desc {
+    flex-grow: 1;
+}
+
+
+
+
+.ws-kanban {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-column-gap: 10px;
+}
+
+.ws-kanban-column {
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    width: 100%;
+}
